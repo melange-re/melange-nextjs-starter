@@ -1,0 +1,12 @@
+(include_subdirs qualified)
+
+(library
+ (name app)
+ (modes melange)
+ (libraries next reason-react)
+ (preprocess
+  (pps melange.ppx reason-react-ppx))
+ (melange.runtime_deps
+  (glob_files *.css)
+  (glob_files *.tsx)
+  (glob_files *.ico)))

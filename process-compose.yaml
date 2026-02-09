@@ -1,0 +1,20 @@
+version: "0.5"
+is_strict: true
+
+processes:
+  install:
+    command: npm install
+    availability:
+      restart: "no"
+  melange:
+    command: dune build @melange --watch --auto-promote
+    depends_on:
+      install:
+        condition: process_completed_successfully
+  next:
+    command: bash -lc 'while [ ! -f app/page.js ]; do sleep 0.2; done; npm run dev'
+    depends_on:
+      install:
+        condition: process_completed_successfully
+      melange:
+        condition: process_started

@@ -1,0 +1,8 @@
+_build/
+.next/
+nextjs-output/
+node_modules/
+.nix-profile
+.direnv/
+.env
+.DS_Store

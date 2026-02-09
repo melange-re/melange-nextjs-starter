@@ -1,0 +1,16 @@
+(dirs :standard \ node_modules)
+
+(melange.emit
+ (target nextjs-output)
+ (promote (until-clean))
+ (modules)
+ (libraries app)
+ (module_systems esm)
+ (runtime_deps
+  package.json
+  eslint.config.mjs
+  next.config.js
+  postcss.config.js
+  tsconfig.json
+  next-env.d.ts
+  (source_tree ./public)))
